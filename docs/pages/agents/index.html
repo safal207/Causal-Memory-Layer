@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Memory Layer: agent audit guide</title>
+<meta name="description" content="Quick start, examples, evidence and limits for auditing recorded AI-agent approvals and tool actions with CML.">
+<link rel="canonical" href="https://safal207.github.io/Causal-Memory-Layer/agents/">
+<link rel="alternate" type="application/json" title="CML machine-readable guide" href="https://safal207.github.io/Causal-Memory-Layer/agents/manifest.json">
+<meta name="referrer" content="no-referrer">
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;max-width:48rem;margin:auto;padding:1rem;color:#17212b;background:#fff}h1,h2{line-height:1.2}nav ul{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;list-style:none;padding:0}a{color:#0648a0;text-underline-offset:.18em}pre{padding:.75rem;border:1px solid #aeb9c4;overflow:auto;background:#f4f7f9}button{padding:.55rem .85rem;font:inherit;background:#f4f7f9;color:#17212b;border:1px solid #6a7580;border-radius:.2rem;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid #0648a0;outline-offset:3px}aside,footer{margin-top:1.4rem;padding-top:.7rem;border-top:1px solid #aeb9c4}dl{display:grid;grid-template-columns:1fr auto;max-width:24rem}dd{font-variant-numeric:tabular-nums}code{overflow-wrap:anywhere}
+</style>
+<script defer src="./poll.js"></script>
+</head>
+<body>
+<header>
+<p><a href="../">CML home</a> · <a href="https://github.com/safal207/Causal-Memory-Layer">Source repository</a> · <a href="../llms.txt">Plain-text index</a> · <a href="./manifest.json">JSON guide</a></p>
+<h1>Causal Memory Layer: agent audit guide</h1>
+<p>CML audits structured records of AI-agent actions. It checks whether an action's recorded parent and approval chain is present and consistent under configured rules.</p>
+<nav aria-label="On this page"><ul><li><a href="#quickstart">Quickstart</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#scope">Limits</a></li><li><a href="#check-in">Optional check-in</a></li></ul></nav>
+</header>
+<main>
+<section id="quickstart">
+<h2>Try a local audit</h2>
+<p>Use Python 3.10+ and a local checkout. The sample uses synthetic data and does not execute the actions represented in the trace.</p>
+<pre><code>git clone https://github.com/safal207/Causal-Memory-Layer.git
+cd Causal-Memory-Layer
+python -m pip install -e .
+python examples/agent_approval_lineage_audit.py</code></pre>
+<p>Compare the example with missing policy and human approvals, which reports FAIL, to the example with recorded approval ancestors, which reports PASS under the example's rules. <a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/examples/agent_approval_lineage_audit.py">Read the demo source</a>.</p>
+<p><a href="https://pypi.org/project/causal-memory-layer/">PyPI package</a> · <a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/docs/integrations/MCP_AGENT_AUDIT.md">Experimental local MCP guide</a> · <a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/docs/START_HERE.md">Contributor guide</a></p>
+</section>
+<section id="evidence">
+<h2>Evidence and reproduction</h2>
+<ul><li><a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/docs/evidence/BENCHMARK_EVIDENCE_SNAPSHOT.md">Curated regression benchmark and limitations</a></li>
+<li><a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/docs/evidence/external_validation/2026-06-18-argentum-action-ref-conformance.md">External Argentum conformance note</a>: one deterministic identity vector, not general adoption or deployment.</li>
+<li><a href="https://github.com/safal207/Causal-Memory-Layer/issues/123">Reproduce the local MCP demo on a clean machine</a>.</li></ul>
+</section>
+<section id="scope">
+<h2>What it does not prove</h2>
+<p>A passing check does not authenticate the actor or approval records, grant permission, block actions, or certify compliance. The guide is documentation, not a hosted API. Do not send private logs or credentials to public issues.</p>
+</section>
+<section id="check-in">
+<h2>Visiting as a human or with an agent?</h2>
+<p>Reading the guide does not require checking in. If you have a GitHub account and want to opt in, <a href="https://github.com/safal207/Causal-Memory-Layer/issues/352">open the public check-in</a> and choose 👍 for a human visit or 🚀 if you operate an agent that visited. Your GitHub account may be visible on the reaction. Please choose only one.</p>
+<dl><dt>Human check-ins</dt><dd id="human-count">Not loaded</dd><dt>Agent-operator check-ins</dt><dd id="agent-count">Not loaded</dd></dl>
+<p><button type="button" id="load-counts" hidden>Load public totals from GitHub</button></p>
+<p id="count-status" role="status">Totals are voluntary reactions, not page views or verified bots.</p>
+<noscript><p>JavaScript is not required for the guide. <a href="https://github.com/safal207/Causal-Memory-Layer/issues/352">View reactions on GitHub</a>.</p></noscript>
+</section>
+</main>
+<footer><a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/LICENSE">MIT license</a> · The guide sets no cookies and makes no analytics request on load. The totals button requests public data from GitHub.</footer>
+</body>
+</html>
