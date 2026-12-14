@@ -2,7 +2,13 @@
 
 > CML checks recorded parent and approval lineage in structured AI-agent action traces. The guide does not require authentication or JavaScript.
 
+## Use cases
+- [AI agent tool-call audit](https://safal207.github.io/Causal-Memory-Layer/agents/#tool-call-audit): Check whether a recorded tool action links back to a known parent and the approval records required by your rules.
+- [Human approval lineage](https://safal207.github.io/Causal-Memory-Layer/agents/#approval-lineage): Find missing recorded human or policy approvals. CML does not verify who gave them.
+- [AI agent observability and audit evidence](https://safal207.github.io/Causal-Memory-Layer/agents/#trace-evidence): Use CML after collecting a structured trace; it is not a trace collector, live monitoring dashboard, or enforcement gateway.
+
 ## Start
+- [Run the local synthetic trace audit](https://safal207.github.io/Causal-Memory-Layer/agents/#quickstart): Expected findings for missing approvals and a passing comparison.
 - [Agent audit guide](https://safal207.github.io/Causal-Memory-Layer/agents/): Quickstart, examples, evidence, and limits.
 - [JSON guide](https://safal207.github.io/Causal-Memory-Layer/agents/manifest.json): Machine-readable project and documentation links, not a hosted tool endpoint.
 - [Source](https://github.com/safal207/Causal-Memory-Layer): Open-source repository.

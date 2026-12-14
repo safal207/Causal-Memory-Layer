@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Causal Memory Layer: agent audit guide</title>
-<meta name="description" content="Quick start, examples, evidence and limits for auditing recorded AI-agent approvals and tool actions with CML.">
+<title>Causal Memory Layer: AI agent trace audit and human approval lineage</title>
+<meta name="description" content="Audit recorded AI agent tool calls and approval lineage with CML. Run a synthetic offline trace audit and compare missing approvals with recorded approvals.">
 <link rel="canonical" href="https://safal207.github.io/Causal-Memory-Layer/agents/">
 <link rel="alternate" type="application/json" title="CML machine-readable guide" href="https://safal207.github.io/Causal-Memory-Layer/agents/manifest.json">
 <meta name="referrer" content="no-referrer">
@@ -18,9 +18,18 @@ body{font:1rem/1.6 system-ui,sans-serif;max-width:48rem;margin:auto;padding:1rem
 <p><a href="../">CML home</a> · <a href="https://github.com/safal207/Causal-Memory-Layer">Source repository</a> · <a href="../llms.txt">Plain-text index</a> · <a href="./manifest.json">JSON guide</a></p>
 <h1>Causal Memory Layer: agent audit guide</h1>
 <p>CML audits structured records of AI-agent actions. It checks whether an action's recorded parent and approval chain is present and consistent under configured rules.</p>
-<nav aria-label="On this page"><ul><li><a href="#quickstart">Quickstart</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#scope">Limits</a></li><li><a href="#check-in">Optional check-in</a></li></ul></nav>
+<nav aria-label="On this page"><ul><li><a href="#use-cases">What to check</a></li><li><a href="#quickstart">Quickstart</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#scope">Limits</a></li><li><a href="#check-in">Optional check-in</a></li></ul></nav>
 </header>
 <main>
+<section id="use-cases">
+<h2>What can I check in an existing agent trace?</h2>
+<h3 id="tool-call-audit">AI agent tool-call audit</h3>
+<p>Check whether a recorded tool action links back to a known parent and the approval records required by your rules.</p>
+<h3 id="approval-lineage">Human approval lineage</h3>
+<p>Find missing recorded human or policy approvals. CML does not verify who gave them.</p>
+<h3 id="trace-evidence">AI agent observability and audit evidence</h3>
+<p>Use CML after collecting a structured trace; it is not a trace collector, live monitoring dashboard, or enforcement gateway.</p>
+</section>
 <section id="quickstart">
 <h2>Try a local audit</h2>
 <p>Use Python 3.10+ and a local checkout. The sample uses synthetic data and does not execute the actions represented in the trace.</p>
@@ -28,7 +37,7 @@ body{font:1rem/1.6 system-ui,sans-serif;max-width:48rem;margin:auto;padding:1rem
 cd Causal-Memory-Layer
 python -m pip install -e .
 python examples/agent_approval_lineage_audit.py</code></pre>
-<p>Compare the example with missing policy and human approvals, which reports FAIL, to the example with recorded approval ancestors, which reports PASS under the example's rules. <a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/examples/agent_approval_lineage_audit.py">Read the demo source</a>.</p>
+<p>Expected results: the trace with missing approvals reports FAIL with <code>CML-AUDIT-R7-ML_ACTION_REQUIRES_POLICY_APPROVAL</code> and <code>CML-AUDIT-R5-EXEC_REQUIRES_HUMAN_APPROVAL</code>. The trace with recorded approval ancestors reports PASS under the example's rules. Compare the printed verdicts; the example runs both cases without using its process exit code to distinguish them. <a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/examples/agent_approval_lineage_audit.py">Read the demo source</a>.</p>
 <p><a href="https://pypi.org/project/causal-memory-layer/">PyPI package</a> · <a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/docs/integrations/MCP_AGENT_AUDIT.md">Experimental local MCP guide</a> · <a href="https://github.com/safal207/Causal-Memory-Layer/blob/main/docs/START_HERE.md">Contributor guide</a></p>
 </section>
 <section id="evidence">
