@@ -1,0 +1,10 @@
+# Causal Memory Layer
+
+> CML checks recorded parent and approval lineage in structured AI-agent action traces. The guide does not require authentication or JavaScript.
+
+## Start
+- [Agent audit guide](https://safal207.github.io/Causal-Memory-Layer/agents/): Quickstart, examples, evidence, and limits.
+- [JSON guide](https://safal207.github.io/Causal-Memory-Layer/agents/manifest.json): Machine-readable project and documentation links, not a hosted tool endpoint.
+- [Source](https://github.com/safal207/Causal-Memory-Layer): Open-source repository.
+- [Local MCP guide](https://github.com/safal207/Causal-Memory-Layer/blob/main/docs/integrations/MCP_AGENT_AUDIT.md): Experimental setup for compatible clients.
+- [Scope and non-claims](https://github.com/safal207/Causal-Memory-Layer/blob/main/docs/NON_CLAIMS.md): No enforcement, authentication, or production safety certification.
