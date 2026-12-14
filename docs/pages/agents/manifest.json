@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "name": "Causal Memory Layer",
+  "kind": "documentation",
+  "description": "Inspect recorded parent and approval lineage in structured AI-agent action traces.",
+  "documentation": "https://safal207.github.io/Causal-Memory-Layer/agents/",
+  "text_index": "https://safal207.github.io/Causal-Memory-Layer/llms.txt",
+  "repository": "https://github.com/safal207/Causal-Memory-Layer",
+  "package": "https://pypi.org/project/causal-memory-layer/",
+  "local_demo": "https://github.com/safal207/Causal-Memory-Layer/blob/main/examples/agent_approval_lineage_audit.py",
+  "external_conformance_note": "https://github.com/safal207/Causal-Memory-Layer/blob/main/docs/evidence/external_validation/2026-06-18-argentum-action-ref-conformance.md",
+  "hosted_api": null,
+  "scope": "Recorded lineage audit only; does not authenticate approvals, enforce policy, or prove production safety.",
+  "optional_check_in": {
+    "url": "https://github.com/safal207/Causal-Memory-Layer/issues/352",
+    "type": "public_github_reactions",
+    "identity_verification": false,
+    "labels": {
+      "human": "+1",
+      "agent_operator": "rocket"
+    }
+  }
+}
