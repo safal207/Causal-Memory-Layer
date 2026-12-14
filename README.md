@@ -88,7 +88,18 @@ Current production release:
 pip install causal-memory-layer==0.4.0
 ```
 
-## 30-second demo
+## Quick demo: compare recorded approval paths
+
+With Python 3.10+ and a clone of this repository, run from its root:
+
+```bash
+python -m pip install -e .
+python examples/agent_approval_lineage_audit.py
+```
+
+The first synthetic trace reports missing policy and human approvals; the second reports `PASS` under the example's rules. The demo reads in-memory records: it does not call a model, execute the actions in the trace, or prove that recorded approvals are authentic. See the [reviewer path](docs/REVIEWER_PATH.md) and [benchmark limitations](docs/evidence/BENCHMARK_EVIDENCE_SNAPSHOT.md#what-this-benchmark-does-not-prove).
+
+### Try the local API with Docker
 
 Run the local API:
 
