@@ -20,10 +20,10 @@ CML exists to make that difference inspectable.
 
 ## 10-minute onboarding path
 
-1. Read the root `README.md` to understand the problem and the current artifact.
-2. Read [`LOTUS.md`](LOTUS.md) to understand the human and memory-governance principles.
-3. Read `ROADMAP.md` to see how CML evolved from semantics to vCML, CTAG, multi-boundary memory, hypervisor semantics, hardware mapping, and monetization/distribution.
-4. Read `CONTRIBUTING.md` for contribution expectations.
+1. Read the root [`README.md`](../README.md) to understand the problem and the current artifact.
+2. Read [`LOTUS.md`](../LOTUS.md) to understand the human and memory-governance principles.
+3. Read [`ROADMAP.md`](../ROADMAP.md) to see how CML evolved from semantics to vCML, CTAG, multi-boundary memory, hypervisor semantics, hardware mapping, and monetization/distribution.
+4. Read [`CONTRIBUTING.md`](../CONTRIBUTING.md) for contribution expectations.
 5. Run the fast validation flow:
 
 ```bash
