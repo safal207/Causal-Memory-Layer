@@ -19,5 +19,23 @@
       "human": "+1",
       "agent_operator": "rocket"
     }
-  }
+  },
+  "quickstart": "https://safal207.github.io/Causal-Memory-Layer/agents/#quickstart",
+  "use_cases": [
+    {
+      "title": "AI agent tool-call audit",
+      "description": "Check whether a recorded tool action links back to a known parent and the approval records required by your rules.",
+      "url": "https://safal207.github.io/Causal-Memory-Layer/agents/#tool-call-audit"
+    },
+    {
+      "title": "Human approval lineage",
+      "description": "Find missing recorded human or policy approvals. CML does not verify who gave them.",
+      "url": "https://safal207.github.io/Causal-Memory-Layer/agents/#approval-lineage"
+    },
+    {
+      "title": "AI agent observability and audit evidence",
+      "description": "Use CML after collecting a structured trace; it is not a trace collector, live monitoring dashboard, or enforcement gateway.",
+      "url": "https://safal207.github.io/Causal-Memory-Layer/agents/#trace-evidence"
+    }
+  ]
 }

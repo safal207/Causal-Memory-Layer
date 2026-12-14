@@ -36,6 +36,7 @@ def test_static_discovery_and_optional_poll():
     home = Page(PAGES / "index.html")
     guide = Page(PAGES / "agents" / "index.html")
     assert GUIDE in {urljoin(BASE, href) for href in home.values("a", "href")}
+    assert {"agents/#quickstart", "agents/manifest.json"} <= set(home.values("a", "href"))
     assert [attrs["href"] for tag, attrs in guide.tags
             if tag == "link" and attrs.get("rel") == "canonical"] == [GUIDE]
     assert {"quickstart", "evidence", "scope", "check-in"} <= set(
@@ -59,6 +60,12 @@ def test_machine_readable_files_agree_with_public_urls():
     assert manifest["hosted_api"] is None
     assert not manifest["optional_check_in"]["identity_verification"]
     assert GUIDE in index and urljoin(GUIDE, "manifest.json") in index
+    assert manifest["quickstart"] == GUIDE + "#quickstart"
+    guide = Page(PAGES / "agents" / "index.html")
+    cases = manifest["use_cases"]
+    assert len(cases) == 3
+    assert all(case["url"] in index for case in cases)
+    assert {case["url"].split("#")[1] for case in cases} <= set(guide.values("h3", "id"))
     assert {node.text for node in sitemap.findall(".//{*}loc")} >= {BASE, GUIDE}
 
 
